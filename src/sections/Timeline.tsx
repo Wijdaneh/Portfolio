@@ -4,8 +4,6 @@ import { useApp } from "@/context/AppContext";
 export default function Timeline() {
   const { t } = useApp();
 
-  const isEducation = (idx: number) => idx === 0;
-
   return (
     <section id="timeline" className="max-w-4xl mx-auto px-4 sm:px-6 py-20" aria-label={t.timeline.heading}>
       <p className="section-tag mb-2">{t.timeline.tag}</p>
@@ -15,7 +13,7 @@ export default function Timeline() {
         <div className="timeline-line" />
 
         {t.timeline.items.map((item, i) => {
-          const Icon = isEducation(i) ? GraduationCap : Briefcase;
+          const Icon = item.type === "education" ? GraduationCap : Briefcase;
           return (
             <div key={i} className="relative mb-10 reveal">
               <div

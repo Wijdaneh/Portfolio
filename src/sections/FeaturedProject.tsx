@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import { AlertTriangle, Lightbulb, CheckCircle2, Layers, Cpu } from "lucide-react";
+import { AlertTriangle, Lightbulb, CheckCircle2, Layers } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function FeaturedProject() {

@@ -19,7 +19,7 @@ export default function Hero() {
     if (!showTitle) return;
     const full = t.hero.subtitles[subtitleIndex];
 
-    let delay = isDeleting ? 40 : 80;
+    const delay = isDeleting ? 40 : 80;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {

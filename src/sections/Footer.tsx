@@ -1,4 +1,4 @@
-import { Linkedin, Github, Mail, ShieldCheck, Phone } from "lucide-react";
+import { Linkedin, Github, Mail, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function Footer() {
@@ -25,14 +25,6 @@ export default function Footer() {
             className="transition-colors hover:text-[var(--accent)]"
           >
             <Mail size={20} />
-          </a>
-          <a
-            href="tel:+212624920087"
-            aria-label="Téléphone"
-            style={{ color: "var(--text-secondary)" }}
-            className="transition-colors hover:text-[var(--accent)]"
-          >
-            <Phone size={20} />
           </a>
           <a
             href="https://www.linkedin.com/in/wijdane-hachani-72b56a269"

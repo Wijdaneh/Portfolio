@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Send, CheckCircle2, AlertCircle, Mail, Linkedin, Github, Phone } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Mail, Linkedin, Github } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/your-form-id";
@@ -204,14 +204,6 @@ export default function Contact() {
         >
           <Mail size={18} style={{ color: "var(--accent)" }} />
           {t.common.email}
-        </a>
-        <a
-          href="tel:+212624920087"
-          className="flex items-center gap-2 text-sm transition-colors"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          <Phone size={18} style={{ color: "var(--accent)" }} />
-          0624920087
         </a>
         <a
           href="https://www.linkedin.com/in/wijdane-hachani-72b56a269"

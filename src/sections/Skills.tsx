@@ -1,4 +1,4 @@
-import { ShieldAlert, Network, Server, Terminal, ClipboardCheck, Database, type LucideIcon } from "lucide-react";
+import { ShieldAlert, Network, Server, Terminal, ClipboardCheck, Database, Bug, type LucideIcon } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -8,6 +8,7 @@ const iconMap: Record<string, LucideIcon> = {
   Terminal,
   ClipboardCheck,
   Database,
+  Bug,
 };
 
 export default function Skills() {
@@ -37,9 +38,7 @@ export default function Skills() {
               <ul className="flex flex-wrap gap-2 list-none">
                 {cat.items.map((item, j) => (
                   <li key={j}>
-                    <span className="badge" title={`${item.name} — ${item.level}`}>
-                      {item.name}
-                    </span>
+                    <span className="badge">{item.name}</span>
                   </li>
                 ))}
               </ul>

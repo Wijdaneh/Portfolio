@@ -39,7 +39,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.setAttribute("data-languate", lang);
+    document.documentElement.setAttribute("data-language", lang);
     document.documentElement.lang = lang;
   }, [theme, lang]);
 

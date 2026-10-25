@@ -1,4 +1,4 @@
-import { Github, ExternalLink, FolderGit2 } from "lucide-react";
+import { ExternalLink, FolderGit2 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function OtherProjects() {
@@ -14,7 +14,7 @@ export default function OtherProjects() {
           <div key={i} className="card reveal">
             <div className="flex items-start justify-between mb-3">
               <FolderGit2 size={28} style={{ color: "var(--accent)" }} />
-              {project.link.startsWith("http") ? (
+              {project.link.startsWith("http") && (
                 <a
                   href={project.link}
                   target="_blank"
@@ -24,10 +24,6 @@ export default function OtherProjects() {
                 >
                   <ExternalLink size={18} />
                 </a>
-              ) : (
-                <span style={{ color: "var(--text-secondary)" }} aria-label={t.common.github}>
-                  <Github size={18} />
-                </span>
               )}
             </div>
             <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--text-primary)" }}>

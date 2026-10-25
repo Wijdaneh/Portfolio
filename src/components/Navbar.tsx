@@ -16,7 +16,7 @@ export default function Navbar() {
   const navItems = [
     { href: "#about", label: t.nav.about },
     { href: "#skills", label: t.nav.skills },
-    { href: "#certifications", label: t.nav.certs },
+    ...(t.certifications.list.length > 0 ? [{ href: "#certifications", label: t.nav.certs }] : []),
     { href: "#featured-project", label: t.nav.project },
     { href: "#projects", label: t.nav.projects },
     { href: "#timeline", label: t.nav.timeline },
