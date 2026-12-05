@@ -19,15 +19,15 @@ export default function Hero() {
     if (!showTitle) return;
     const full = t.hero.subtitles[subtitleIndex];
 
-    const delay = isDeleting ? 40 : 80;
+    const isComplete = !isDeleting && typedSubtitle === full;
+    const delay = isComplete ? 1500 : isDeleting ? 40 : 80;
 
     const timer = setTimeout(() => {
-      if (!isDeleting) {
+      if (isComplete) {
+        setIsDeleting(true);
+      } else if (!isDeleting) {
         const next = full.slice(0, typedSubtitle.length + 1);
         setTypedSubtitle(next);
-        if (next === full) {
-          setTimeout(() => setIsDeleting(true), 1500);
-        }
       } else {
         const next = full.slice(0, typedSubtitle.length - 1);
         setTypedSubtitle(next);
@@ -45,7 +45,7 @@ export default function Hero() {
     <section
       id="hero"
       className="min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20"
-      aria-label="Section d'accueil"
+      aria-label={t.a11y.hero}
     >
       <div className="max-w-6xl w-full grid md:grid-cols-5 gap-8 items-center">
         <div className="md:col-span-3">
