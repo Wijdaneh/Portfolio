@@ -15,7 +15,7 @@
     <meta name="theme-color" content="#0A192F" />
 
     <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()" />
@@ -72,6 +72,14 @@
   <body>
     <a href="#main" class="skip-link">Aller au contenu</a>
     <div id="root"></div>
+    <!-- Formulaire caché pour que Netlify Forms détecte le formulaire « contact » au déploiement.
+         Les champs doivent correspondre à ceux de src/sections/Contact.tsx. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="_gotcha" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="_gotcha" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -309,7 +309,6 @@ export const translations = {
       error: "Une erreur est survenue. Réessayez ou écrivez-moi directement par email.",
       invalidEmail: "Adresse email invalide.",
       requiredField: "Ce champ est obligatoire.",
-      mailtoFallback: "Votre messagerie va s'ouvrir avec le message prêt : pensez à cliquer sur « Envoyer » pour me le transmettre.",
     },
     footer: {
       rights: "© 2026 Wijdane Hachani. Tous droits réservés.",
@@ -634,7 +633,6 @@ export const translations = {
       error: "An error occurred. Please try again or email me directly.",
       invalidEmail: "Invalid email address.",
       requiredField: "This field is required.",
-      mailtoFallback: "Your email app will open with the message ready: remember to click \"Send\" so it reaches me.",
     },
     footer: {
       rights: "© 2026 Wijdane Hachani. All rights reserved.",

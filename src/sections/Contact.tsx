@@ -2,13 +2,13 @@ import { useState, type FormEvent } from "react";
 import { Send, CheckCircle2, AlertCircle, Mail, Linkedin, Github } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
-// Crée un formulaire gratuit sur https://formspree.io puis remplace "your-form-id" par ton identifiant.
-// Tant que ce n'est pas fait, le bouton ouvre la messagerie du visiteur (mailto).
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/your-form-id";
+// Le formulaire est géré par Netlify Forms. Netlify le détecte grâce au formulaire caché
+// « contact » déclaré dans index.html (mêmes champs) : les deux doivent rester synchronisés.
+const FORM_NAME = "contact";
 
 export default function Contact() {
   const { t } = useApp();
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "mailto" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = (data: FormData): boolean => {
@@ -44,21 +44,18 @@ export default function Contact() {
     const email = (data.get("email") as string)?.trim() ?? "";
     const message = (data.get("message") as string)?.trim() ?? "";
 
-    if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes("your-form-id")) {
-      const subject = encodeURIComponent(`Portfolio contact: ${name}`);
-      const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-      window.location.href = `mailto:wijdane.hachani@gmail.com?subject=${subject}&body=${body}`;
-      // Rien n'est envoyé tant que le visiteur n'a pas validé dans sa messagerie : on ne dit pas « envoyé ».
-      setStatus("mailto");
-      return;
-    }
-
     setStatus("sending");
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const body = new URLSearchParams({
+        "form-name": FORM_NAME,
+        name,
+        email,
+        message,
+      });
+      const response = await fetch("/", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
       });
 
       if (response.ok) {
@@ -79,7 +76,7 @@ export default function Contact() {
       <p className="mb-8" style={{ color: "var(--text-secondary)" }}>{t.contact.intro}</p>
 
       <div className="card">
-        <form onSubmit={handleSubmit} noValidate>
+        <form name={FORM_NAME} onSubmit={handleSubmit} noValidate>
           <div
             style={{
               position: "absolute",
@@ -187,12 +184,6 @@ export default function Contact() {
             <div className="mt-4 flex items-center gap-2 p-3 rounded-lg" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.3)" }} role="status">
               <CheckCircle2 size={20} style={{ color: "#22c55e" }} />
               <span className="text-sm" style={{ color: "#22c55e" }}>{t.contact.success}</span>
-            </div>
-          )}
-          {status === "mailto" && (
-            <div className="mt-4 flex items-center gap-2 p-3 rounded-lg" style={{ background: "rgba(0,217,255,0.08)", border: "1px solid var(--border)" }} role="status">
-              <Mail size={20} style={{ color: "var(--accent)" }} />
-              <span className="text-sm" style={{ color: "var(--text-secondary)" }}>{t.contact.mailtoFallback}</span>
             </div>
           )}
           {status === "error" && (
