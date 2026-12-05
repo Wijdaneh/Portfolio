@@ -227,6 +227,8 @@ export const translations = {
     timeline: {
       tag: "~/parcours",
       heading: "Parcours",
+      workHeading: "Expérience professionnelle",
+      educationHeading: "Formation",
       items: [
         {
           type: "work",
@@ -337,7 +339,7 @@ export const translations = {
       certs: "Certifications",
       project: "Featured Project",
       projects: "Projects",
-      timeline: "Experience",
+      timeline: "Background",
       contact: "Contact",
     },
     hero: {
@@ -549,8 +551,10 @@ export const translations = {
       ],
     },
     timeline: {
-      tag: "~/experience",
-      heading: "Experience",
+      tag: "~/background",
+      heading: "Background",
+      workHeading: "Work Experience",
+      educationHeading: "Education",
       items: [
         {
           type: "work",
