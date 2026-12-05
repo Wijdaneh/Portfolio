@@ -40,12 +40,12 @@ export default function Navbar() {
         backdropFilter: scrolled ? "blur(10px)" : "none",
       }}
     >
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16" aria-label="Navigation principale">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16" aria-label={t.a11y.mainNav}>
         <a
           href="#hero"
           className="flex items-center gap-2 font-mono font-semibold text-lg"
           style={{ color: "var(--accent)" }}
-          aria-label="Accueil"
+          aria-label={t.a11y.home}
         >
           <ShieldCheck size={22} />
           <span>WH</span>
@@ -83,7 +83,7 @@ export default function Navbar() {
               border: "1px solid var(--border)",
               background: "transparent",
             }}
-            aria-label={theme === "dark" ? "Activer le mode clair" : "Enable dark mode"}
+            aria-label={theme === "dark" ? t.a11y.lightMode : t.a11y.darkMode}
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
@@ -91,7 +91,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             className="md:hidden p-2 rounded-md"
             style={{ color: "var(--text-secondary)", border: "1px solid var(--border)" }}
-            aria-label="Menu"
+            aria-label={t.a11y.menu}
             aria-expanded={open}
           >
             {open ? <X size={18} /> : <Menu size={18} />}

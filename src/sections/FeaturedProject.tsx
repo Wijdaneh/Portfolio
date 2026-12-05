@@ -8,26 +8,38 @@ export default function FeaturedProject() {
   const [activeStep, setActiveStep] = useState(-1);
 
   useEffect(() => {
+    let interval: number | undefined;
+
+    // Respecte la préférence « réduire les animations » : on affiche directement le schéma complet.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setActiveStep(4);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          // L'animation ne se joue qu'une fois : sans ça, chaque retour à l'écran lançait un nouvel intervalle.
+          observer.disconnect();
           let step = 0;
-          const interval = setInterval(() => {
+          interval = window.setInterval(() => {
             setActiveStep(step);
             step++;
             if (step > 4) {
-              clearInterval(interval);
+              window.clearInterval(interval);
               setActiveStep(4);
             }
           }, 600);
-          return () => clearInterval(interval);
         }
       },
       { threshold: 0.3 }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+    };
   }, []);
 
   const fp = t.featuredProject;

@@ -24,6 +24,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setLangState(storedLang);
       }
     } catch {
+      // localStorage indisponible (navigation privée) : on garde la valeur par défaut
     }
   }, []);
 
@@ -34,6 +35,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setThemeState(storedTheme);
       }
     } catch {
+      // localStorage indisponible (navigation privée) : on garde la valeur par défaut
     }
   }, []);
 
@@ -48,6 +50,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem("lang", l);
     } catch {
+      // localStorage indisponible : la préférence ne sera pas sauvegardée
     }
   };
 
@@ -56,6 +59,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem("theme", th);
     } catch {
+      // localStorage indisponible : la préférence ne sera pas sauvegardée
     }
   };
 

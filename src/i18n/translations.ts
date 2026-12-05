@@ -180,6 +180,18 @@ export const translations = {
       heading: "Autres projets",
       items: [
         {
+          title: "Détection d'intrusions réseau (RNN / LSTM / GRU)",
+          description: "Pipeline de deep learning qui analyse des traces PCAP comme un flux en pseudo temps réel pour détecter des anomalies réseau, avec comparaison RNN / LSTM / GRU et interface Streamlit.",
+          stack: ["Python", "TensorFlow", "LSTM / GRU", "PCAP", "Streamlit"],
+          link: "https://github.com/Wijdaneh/RNN-LSTM-Network-Intrusion-Detection",
+        },
+        {
+          title: "Application micro-services sécurisée (DevSecOps)",
+          description: "Micro-services Spring Boot derrière une API Gateway, authentification OAuth2 / OIDC avec Keycloak (PKCE, JWT, RBAC) et analyses de sécurité avec SonarQube, OWASP Dependency-Check et Trivy.",
+          stack: ["Spring Boot", "Keycloak", "OAuth2 / OIDC", "Trivy", "SonarQube", "Docker"],
+          link: "https://github.com/Wijdaneh/Application_micro-services_s-curis-e",
+        },
+        {
           title: "Détection de phishing (NLP & ML)",
           description: "Classification spam / phishing avec TF-IDF et des modèles de machine learning, avec comparaison des performances.",
           stack: ["Python", "NLP", "TF-IDF", "Machine learning"],
@@ -297,10 +309,19 @@ export const translations = {
       error: "Une erreur est survenue. Réessayez ou écrivez-moi directement par email.",
       invalidEmail: "Adresse email invalide.",
       requiredField: "Ce champ est obligatoire.",
+      mailtoFallback: "Votre messagerie va s'ouvrir avec le message prêt : pensez à cliquer sur « Envoyer » pour me le transmettre.",
     },
     footer: {
       rights: "© 2026 Wijdane Hachani. Tous droits réservés.",
       built: "Conçu et développé avec attention au détail.",
+    },
+    a11y: {
+      hero: "Section d'accueil",
+      mainNav: "Navigation principale",
+      home: "Accueil",
+      menu: "Menu",
+      lightMode: "Activer le mode clair",
+      darkMode: "Activer le mode sombre",
     },
     common: {
       level: "Niveau",
@@ -484,6 +505,18 @@ export const translations = {
       heading: "Other projects",
       items: [
         {
+          title: "Network Intrusion Detection (RNN / LSTM / GRU)",
+          description: "Deep learning pipeline that replays PCAP traces as a pseudo real-time stream to detect network anomalies, comparing RNN / LSTM / GRU models with a Streamlit interface.",
+          stack: ["Python", "TensorFlow", "LSTM / GRU", "PCAP", "Streamlit"],
+          link: "https://github.com/Wijdaneh/RNN-LSTM-Network-Intrusion-Detection",
+        },
+        {
+          title: "Secure Microservices Application (DevSecOps)",
+          description: "Spring Boot microservices behind an API Gateway, OAuth2 / OIDC authentication with Keycloak (PKCE, JWT, RBAC) and security scanning with SonarQube, OWASP Dependency-Check and Trivy.",
+          stack: ["Spring Boot", "Keycloak", "OAuth2 / OIDC", "Trivy", "SonarQube", "Docker"],
+          link: "https://github.com/Wijdaneh/Application_micro-services_s-curis-e",
+        },
+        {
           title: "Phishing detection (NLP & ML)",
           description: "Spam / phishing classification with TF-IDF and machine learning models, including a performance comparison.",
           stack: ["Python", "NLP", "TF-IDF", "Machine learning"],
@@ -601,10 +634,19 @@ export const translations = {
       error: "An error occurred. Please try again or email me directly.",
       invalidEmail: "Invalid email address.",
       requiredField: "This field is required.",
+      mailtoFallback: "Your email app will open with the message ready: remember to click \"Send\" so it reaches me.",
     },
     footer: {
       rights: "© 2026 Wijdane Hachani. All rights reserved.",
       built: "Designed and built with attention to detail.",
+    },
+    a11y: {
+      hero: "Introduction",
+      mainNav: "Main navigation",
+      home: "Home",
+      menu: "Menu",
+      lightMode: "Switch to light mode",
+      darkMode: "Switch to dark mode",
     },
     common: {
       level: "Level",
