@@ -1,9 +1,12 @@
 export type Lang = "fr" | "en";
 
-// Certifications : ajoute tes certifications réelles ici (une ligne par certification).
+// Certifications : une entrée par certification (identique en FR et EN, sauf le texte de description).
+// - year  : facultatif, masqué s'il est absent.
+// - file  : facultatif, chemin du certificat dans public/certifications/ (ex. "/certifications/cisco-cyberops.pdf").
+//           Le lien « Voir le certificat » n'apparaît que si ce champ est renseigné : ajoute le fichier AVANT.
+// - detail: facultatif, une ligne sous le nom.
 // Tant que la liste est vide, la section et son lien dans le menu restent masqués.
-// Exemple : { name: "CCNA", org: "Cisco Networking Academy", year: "2025" }
-type Certification = { name: string; org: string; year: string };
+type Certification = { name: string; org: string; year?: string; file?: string; detail?: string };
 
 export const translations = {
   fr: {
@@ -129,7 +132,18 @@ export const translations = {
     certifications: {
       tag: "~/certifications",
       heading: "Certifications",
-      list: [] as Certification[],
+      viewCert: "Voir le certificat",
+      list: [
+        { name: "ISO/IEC 27001:2022 Associate", org: "SkillFront", year: "2026" },
+        { name: "Cisco Certified CyberOps Associate", org: "Cisco" },
+        { name: "Huawei HCIA-Security V4.0", org: "Huawei" },
+        { name: "Critical Infrastructure Protection Fundamentals", org: "OPSWAT" },
+        { name: "Red Team Leaders", org: "Red Team Leaders", detail: "Purple Team AD / Azure AD, analyse de logs, OpSec" },
+        { name: "Cisco Networking Essentials", org: "Cisco Networking Academy" },
+        { name: "Red Hat RH124", org: "Red Hat" },
+        { name: "Red Hat RH134", org: "Red Hat" },
+        { name: "LFS170", org: "Linux Foundation" },
+      ] as Certification[],
     },
     featuredProject: {
       tag: "~/projet-phare",
@@ -455,7 +469,18 @@ export const translations = {
     certifications: {
       tag: "~/certifications",
       heading: "Certifications",
-      list: [] as Certification[],
+      viewCert: "View certificate",
+      list: [
+        { name: "ISO/IEC 27001:2022 Associate", org: "SkillFront", year: "2026" },
+        { name: "Cisco Certified CyberOps Associate", org: "Cisco" },
+        { name: "Huawei HCIA-Security V4.0", org: "Huawei" },
+        { name: "Critical Infrastructure Protection Fundamentals", org: "OPSWAT" },
+        { name: "Red Team Leaders", org: "Red Team Leaders", detail: "Purple Team AD / Azure AD, log analysis, OpSec" },
+        { name: "Cisco Networking Essentials", org: "Cisco Networking Academy" },
+        { name: "Red Hat RH124", org: "Red Hat" },
+        { name: "Red Hat RH134", org: "Red Hat" },
+        { name: "LFS170", org: "Linux Foundation" },
+      ] as Certification[],
     },
     featuredProject: {
       tag: "~/featured-project",

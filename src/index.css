@@ -218,6 +218,34 @@ body {
   transform: translateY(0);
 }
 
+/* Sans cette règle, .reveal.visible annulait le soulèvement des cartes au survol. */
+.reveal.visible.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.15);
+}
+
+:root[data-theme="light"] .reveal.visible.card:hover {
+  box-shadow: 0 0 20px rgba(0, 119, 182, 0.2);
+}
+
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.cert-link:hover,
+.cert-link:focus-visible {
+  border-bottom-color: var(--accent);
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
