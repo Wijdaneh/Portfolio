@@ -1,6 +1,6 @@
 import { AppProvider } from "@/context/AppContext";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import CircuitBackground from "@/components/CircuitBackground";
+import NetworkBackground from "@/components/NetworkBackground";
 import Navbar from "@/components/Navbar";
 import Hero from "@/sections/Hero";
 import About from "@/sections/About";
@@ -17,7 +17,7 @@ function Portfolio() {
 
   return (
     <>
-      <CircuitBackground />
+      <NetworkBackground />
       <Navbar />
       <main id="main">
         <Hero />
