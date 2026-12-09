@@ -115,13 +115,13 @@ export default function Hero() {
             }}
           >
             <img
-              src="/assets/photo.jpg"
+              src="/assets/photo.jpeg"
               alt="Photo de Wijdane Hachani, ingénieure en cybersécurité"
               width={288}
               height={288}
               loading="eager"
               decoding="async"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 12%" }}
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = "none";
                 const parent = (e.target as HTMLImageElement).parentElement;
