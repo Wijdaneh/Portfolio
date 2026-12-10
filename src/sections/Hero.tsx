@@ -4,7 +4,7 @@ import TypingText from "@/components/TypingText";
 import { useApp } from "@/context/AppContext";
 
 export default function Hero() {
-  const { t } = useApp();
+  const { t, theme } = useApp();
   const [showTitle, setShowTitle] = useState(false);
   const [subtitleIndex, setSubtitleIndex] = useState(0);
   const [typedSubtitle, setTypedSubtitle] = useState("");
@@ -107,35 +107,46 @@ export default function Hero() {
 
         <div className="md:col-span-2 flex justify-center">
           <div
-            className="w-56 h-56 sm:w-72 sm:h-72 rounded-2xl overflow-hidden"
+            className="relative w-56 h-56 sm:w-72 sm:h-72 rounded-2xl overflow-hidden"
             style={{
               border: "2px solid var(--border)",
               boxShadow: "0 0 30px rgba(0,217,255,0.1)",
               background: "var(--surface)",
             }}
           >
-            <img
-              src="/assets/photo.jpeg"
-              alt="Photo de Wijdane Hachani, ingénieure en cybersécurité"
-              width={288}
-              height={288}
-              loading="eager"
-              decoding="async"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = "none";
-                const parent = (e.target as HTMLImageElement).parentElement;
-                if (parent) {
-                  parent.style.display = "flex";
-                  parent.style.alignItems = "center";
-                  parent.style.justifyContent = "center";
-                  parent.style.fontSize = "4rem";
-                  parent.style.fontFamily = "JetBrains Mono, monospace";
-                  parent.style.color = "var(--accent)";
-                  parent.textContent = "WH";
-                }
-              }}
-            />
+            {/* Repli : les initiales, visibles seulement si aucune des deux photos ne se charge. */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center"
+              style={{ fontSize: "4rem", fontFamily: "JetBrains Mono, monospace", color: "var(--accent)" }}
+            >
+              WH
+            </span>
+
+            {/* Deux versions de la photo (fond sombre / fond clair) : fondu enchaîné au changement de thème. */}
+            {[
+              { src: "/assets/photo.jpeg", active: theme === "dark" },
+              { src: "/assets/photo-light.jpeg", active: theme === "light" },
+            ].map((photo) => (
+              <img
+                key={photo.src}
+                src={photo.src}
+                alt={photo.active ? "Photo de Wijdane Hachani, ingénieure en cybersécurité" : ""}
+                aria-hidden={!photo.active}
+                width={288}
+                height={288}
+                loading="eager"
+                decoding="async"
+                className="absolute inset-0"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  opacity: photo.active ? 1 : 0,
+                  transition: "opacity 0.4s ease",
+                }}
+              />
+            ))}
           </div>
         </div>
       </div>
