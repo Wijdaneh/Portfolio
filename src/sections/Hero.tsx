@@ -121,7 +121,7 @@ export default function Hero() {
               height={288}
               loading="eager"
               decoding="async"
-              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 12%" }}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = "none";
                 const parent = (e.target as HTMLImageElement).parentElement;
