@@ -115,7 +115,7 @@ export default function Hero() {
             }}
           >
             <img
-              src="/assets/photo.jpg"
+              src="/assets/photo.jpeg"
               alt="Photo de Wijdane Hachani, ingénieure en cybersécurité"
               width={288}
               height={288}
